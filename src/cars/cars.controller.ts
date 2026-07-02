@@ -1,9 +1,10 @@
-import { Controller, Get, Param,ParseIntPipe,ParseUUIDPipe, Post,Body, Patch,Delete } from '@nestjs/common';
+import { Controller,ValidationPipe, UsePipes,Get, Param,ParseIntPipe,ParseUUIDPipe, Post,Body, Patch,Delete } from '@nestjs/common';
 import { CarsService } from './cars.service';
 import { get } from 'http';
 import { CreateCarDto } from './dto/create-car.dto';
-
+import { UpdateCarDto } from './dto/update-car.dto';
 @Controller('cars')
+@UsePipes(ValidationPipe)
 export class CarsController {
 
     constructor(
@@ -12,7 +13,7 @@ export class CarsController {
 
     @Get()
     getAllCars() {
-        return this.carsService;
+        return this.carsService.findAll();
     }   
 
     @Get(':id')
@@ -24,18 +25,16 @@ export class CarsController {
     }
     @Post()
      createCar(@Body() createCarDto: CreateCarDto) {
-        return {
-            method : "post",
-            createCarDto: createCarDto
-        };
+        return this.carsService.create(createCarDto);
     }
 
     @Patch(':id')
-    updateCar(@Param('id',ParseUUIDPipe) id: string, @Body() body: any) {
+    updateCar(
+        @Param('id',ParseUUIDPipe) id: string, 
+        @Body() updateCarDto: UpdateCarDto) {
         return {
-            method : "patch",
-            id,
-            body
+            method : "patch",id,
+            updateCarDto
         };
     }
 
