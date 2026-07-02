@@ -32,17 +32,11 @@ export class CarsController {
     updateCar(
         @Param('id',ParseUUIDPipe) id: string, 
         @Body() updateCarDto: UpdateCarDto) {
-        return {
-            method : "patch",id,
-            updateCarDto
-        };
+        return this.carsService.update(id,updateCarDto);
     }
 
     @Delete(':id')
-    deleteCar(@Param('id',ParseIntPipe) id: number) {
-        return {
-            method : "delete",
-            id 
-        };
+    deleteCar(@Param('id',ParseUUIDPipe) id: string) {
+        return this.carsService.delete(id);
     }
 }  
